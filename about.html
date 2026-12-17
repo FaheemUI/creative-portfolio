@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Faheem J | Creative Designer</title>
+  <meta name="description" content="About Faheem J — creative designer working across UI/UX, brand identity, graphic design and motion graphics, based in India and open to UAE relocation." />
+
+  <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom Cursor (Desktop Only) -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__label" id="cursor-label">View</span>
+  </div>
+
+  <!-- Subtle Ambient Grain Overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="brand" aria-label="Faheem J Home">
+        <img class="brand__mark" src="assets/img/logo.png" alt="" width="30" height="30" />
+        <span class="brand__name">Faheem J</span>
+      </a>
+
+      <div class="header__right">
+        <a href="contact.html#book" class="btn btn--ghost btn--sm header-cta">
+          <span>Schedule Meeting</span>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-overlay">
+          <span class="menu-toggle__lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Animated Full-Screen Navigation Overlay -->
+  <div class="nav-overlay" id="nav-overlay" aria-hidden="true">
+    <div class="container nav-overlay__inner">
+      <nav class="nav-overlay__links" aria-label="Primary Navigation">
+        <a href="about.html" class="nav-overlay__link" style="--i: 0" aria-current="page">
+          <span class="mono-label">01</span>
+          <span>About</span>
+        </a>
+        <a href="archive.html" class="nav-overlay__link" style="--i: 1">
+          <span class="mono-label">02</span>
+          <span>Portfolio</span>
+        </a>
+        <a href="skills.html" class="nav-overlay__link" style="--i: 2">
+          <span class="mono-label">03</span>
+          <span>Skills &amp; Tools</span>
+        </a>
+        <a href="contact.html" class="nav-overlay__link" style="--i: 3">
+          <span class="mono-label">04</span>
+          <span>Contact</span>
+        </a>
+      </nav>
+
+      <div class="nav-overlay__meta">
+        <div class="nav-overlay__meta-group">
+          <span class="mono-label">Email</span>
+          <a href="mailto:faheemui635@gmail.com">faheemui635@gmail.com</a>
+        </div>
+        <div class="nav-overlay__meta-group">
+          <span class="mono-label">Phone</span>
+          <a href="https://wa.me/919176468416" target="_blank" rel="noopener">+91-91764 68416</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- Hero: left content / right orbital stage -->
+    <section class="hero" id="about">
+      <div class="container">
+        <div class="hero__eyebrow reveal">
+          <span class="mono-label">About &mdash; Creative Designer</span>
+          <span class="mono-label hero__clock" id="local-clock">LOCAL 00:00</span>
+        </div>
+
+        <div class="hero__layout">
+          <div class="hero__content">
+            <h1 class="hero__title reveal">
+              Half strategist,<br />
+              <em class="serif-italic">half craftsman</em>,<br />
+              fully hands-on.
+            </h1>
+
+            <div class="hero__bottom reveal">
+              <p class="hero__lead">
+                I&rsquo;m Faheem J &mdash; a creative designer working across UI/UX, brand identity and
+                motion. I turn loose requirements into clear visual systems: websites that guide people,
+                logos that hold up, and edits that hold attention.
+              </p>
+
+              <div class="hero__actions">
+                <a href="archive.html" class="btn btn--primary">
+                  <span>Selected Work</span>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 7H12M12 7L7.5 2.5M12 7L7.5 11.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <a href="contact.html" class="btn btn--ghost">Get in Touch</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: orbital rings + particle constellation -->
+          <div class="hero__stage reveal" id="hero-stage" aria-label="Interactive map of creative disciplines">
+            <canvas class="hero-stage__canvas" id="hero-canvas" aria-hidden="true"></canvas>
+            <div class="hero-stage__glow" id="hero-glow" aria-hidden="true"></div>
+
+            <div class="hero-stage__rings" id="hero-rings" aria-hidden="true">
+              <div class="stage-ring stage-ring--outer"></div>
+              <div class="stage-ring stage-ring--mid"></div>
+              <div class="stage-ring stage-ring--inner"></div>
+              <div class="stage-core">
+                <span class="mono-label">FJ</span>
+              </div>
+            </div>
+
+            <a href="archive.html" class="hero-node hero-node--1" data-magnetic data-discipline="uiux">UI/UX</a>
+            <a href="archive.html" class="hero-node hero-node--2" data-magnetic data-discipline="design">Branding</a>
+            <a href="archive.html" class="hero-node hero-node--3" data-magnetic data-discipline="editing">Motion</a>
+
+            <div class="hero-stage__spotlight" id="stage-spotlight" aria-live="polite">
+              <span class="mono-label" id="stage-spotlight-tag">Interactive Map</span>
+              <span class="hero-stage__spotlight-text" id="stage-spotlight-text">Hover a node or click the canvas</span>
+            </div>
+
+            <div class="hero-stage__coords mono-label" id="hero-coords">X 050 &bull; Y 050</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How I work -->
+    <section class="section" id="approach">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="mono-label section-kicker">01 / Approach</span>
+            <h2 class="section-title">How I <em class="serif-italic">Work</em></h2>
+          </div>
+          <p class="section-subtitle">
+            Three moves, every project, whether it&rsquo;s a landing page, a logo or a 30-second cut.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          <div class="capability-card reveal">
+            <span class="mono-label capability-card__num">01</span>
+            <h3 class="capability-card__title">Understand</h3>
+            <p class="capability-card__desc">
+              Before pixels: who is this for, what has to happen, and what is getting in the way.
+            </p>
+            <ul class="capability-card__list">
+              <li>Audience &amp; goal framing</li>
+              <li>Content and reference audit</li>
+              <li>Competitive and category scan</li>
+            </ul>
+          </div>
+
+          <div class="capability-card reveal">
+            <span class="mono-label capability-card__num">02</span>
+            <h3 class="capability-card__title">Structure</h3>
+            <p class="capability-card__desc">
+              Hierarchy before decoration &mdash; wireframes, type scales, grids and a system that scales.
+            </p>
+            <ul class="capability-card__list">
+              <li>Wireframes &amp; information architecture</li>
+              <li>Visual system &amp; component logic</li>
+              <li>Prototype flows for sign-off</li>
+            </ul>
+          </div>
+
+          <div class="capability-card reveal">
+            <span class="mono-label capability-card__num">03</span>
+            <h3 class="capability-card__title">Craft</h3>
+            <p class="capability-card__desc">
+              The last 10% &mdash; spacing, easing, contrast, pacing. Where good work becomes convincing.
+            </p>
+            <ul class="capability-card__list">
+              <li>High-fidelity UI &amp; brand assets</li>
+              <li>Motion, easing &amp; edit pacing</li>
+              <li>Hand-off ready files</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact__inner reveal">
+          <span class="mono-label section-kicker">02 / Next</span>
+          <h2 class="contact__title">
+            Like how I think? <br />
+            <em class="serif-italic">Let&rsquo;s work together.</em>
+          </h2>
+
+          <div class="contact__actions">
+            <button class="email-copy-btn" id="copy-email-btn" data-email="faheemui635@gmail.com">
+              <span class="email-copy-btn__text">faheemui635@gmail.com</span>
+              <span class="email-copy-btn__badge" id="copy-badge">Copy</span>
+            </button>
+
+            <a href="https://wa.me/919176468416" target="_blank" rel="noopener" class="btn btn--primary">
+              <span>Ping on WhatsApp</span>
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+
+            <a href="contact.html#book" class="btn btn--ghost">
+              <span>Schedule a Meeting</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-name" id="footer-name">
+      <canvas class="footer-name__canvas" id="footer-name-canvas" aria-hidden="true"></canvas>
+      <span class="footer-name__text">Faheem J</span>
+      <span class="footer-name__hint mono-label">Move your cursor over the name</span>
+    </div>
+    <div class="container footer__inner">
+      <span class="mono-label">&copy; 2026 Faheem J. All rights reserved.</span>
+      <a href="#top" class="mono-label footer__top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
