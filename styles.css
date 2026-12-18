@@ -1339,7 +1339,19 @@ html[data-theme='light'] .theme-toggle {
   flex: 1;
   min-width: 0;
   display: grid;
-  gap: 0.7rem;
+}
+
+.tools-row__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin: 1.5rem 0 0.6rem;
+}
+
+.tools-rows > .tools-row__label:first-child {
+  margin-top: 0;
 }
 
 .tools-row {
@@ -1358,11 +1370,11 @@ html[data-theme='light'] .theme-toggle {
   animation-direction: reverse;
 }
 
-.tools-rows .tools-row:nth-child(2) .tools-row__track {
+.tools-rows .tools-row:nth-of-type(2) .tools-row__track {
   animation-duration: 64s;
 }
 
-.tools-rows .tools-row:nth-child(3) .tools-row__track {
+.tools-rows .tools-row:nth-of-type(3) .tools-row__track {
   animation-duration: 44s;
 }
 
