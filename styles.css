@@ -3147,6 +3147,38 @@ html[data-theme='light'] .modal__pdf-frame {
   }
 }
 
+/* Header: the theme toggle must not squeeze the brand or the CTA on small screens */
+@media (max-width: 560px) {
+  .header__inner {
+    gap: 0.75rem;
+  }
+  .header__right {
+    gap: 0.6rem;
+  }
+  .brand {
+    gap: 0.5rem;
+  }
+  .brand__name {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 420px) {
+  .header__inner {
+    padding-inline: 0.9rem;
+  }
+  .header-cta {
+    padding-inline: 0.7rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand__name {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .project-tile,
   .project-view.is-open .project-tile {
