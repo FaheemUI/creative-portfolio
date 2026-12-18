@@ -4,6 +4,48 @@
 
 document.documentElement.classList.remove('no-js');
 
+/* ==========================================================================
+   Theme Toggle — dark (default) <-> light, remembered in localStorage
+   ========================================================================== */
+const THEME_KEY = 'fj-theme';
+const themeToggleBtn = document.getElementById('theme-toggle');
+
+const applyTheme = (theme) => {
+  const isLight = theme === 'light';
+  const root = document.documentElement;
+
+  if (isLight) root.setAttribute('data-theme', 'light');
+  else root.removeAttribute('data-theme');
+
+  if (themeToggleBtn) {
+    const label = isLight ? 'Switch to dark theme' : 'Switch to light theme';
+    themeToggleBtn.setAttribute('aria-pressed', String(isLight));
+    themeToggleBtn.setAttribute('aria-label', label);
+    themeToggleBtn.setAttribute('title', label);
+  }
+
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch (err) {
+    /* storage unavailable (private mode) — theme still applies for this page */
+  }
+};
+
+let storedTheme = 'dark';
+try {
+  storedTheme = localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
+} catch (err) {
+  storedTheme = 'dark';
+}
+applyTheme(storedTheme);
+
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+  });
+}
+
 const CASE_STUDIES = {
   'healthcare-web': {
     live: 'https://www.healthcareinternational.in/',
@@ -69,62 +111,6 @@ const CASE_STUDIES = {
     outcome:
       'Paired earth-toned visual storytelling with clear architectural sections and inquiry calls to action to drive site-visit bookings and investor trust.'
   },
-  'brand-systems': {
-    title: 'Logo Design & Brand Identity',
-    category: 'Graphic Design, Logo & Branding',
-    year: 'Selected Project',
-    subtitle: 'Original logo concepts from scratch and cohesive visual identity systems.',
-    image: 'assets/project-2.jpg',
-    client: 'Startups & Digital Brands (incl. Trinetrix)',
-    role: 'Creative & Brand Designer',
-    deliverables: 'Logo Design, Brand Identity, Typography, Visual Guidelines',
-    overview:
-      'Created original logo concepts from scratch—exploring typography, geometric forms, proportions, composition, and visual direction tailored to each project’s requirements.',
-    outcome:
-      'Extended logo directions into supporting brand visuals and identity assets to maintain a consistent, recognizable presence across digital touchpoints.'
-  },
-  'campaign-creatives': {
-    title: 'Marketing, Social & Event Creatives',
-    category: 'Graphic Design, Logo & Branding',
-    year: 'Selected Project',
-    subtitle: 'Promotional graphics, event posters, and social media campaign assets.',
-    image: 'assets/project-3.jpg',
-    client: 'Healthcare, Startups & JN10 Events',
-    role: 'Graphic & Visual Designer',
-    deliverables: 'Adobe Photoshop, Adobe Illustrator, Posters, Social Media Creatives',
-    overview:
-      'Designed social media creatives, promotional graphics, event posters, and marketing materials with strong attention to visual hierarchy, typography, and brand consistency.',
-    outcome:
-      'Adapted visual concepts seamlessly across multiple digital and event formats while preserving clear, conversion-focused messaging.'
-  },
-  'video-editing': {
-    title: 'Promotional Video Editing',
-    category: 'Video Editing & Motion Graphics',
-    year: 'Selected Project',
-    subtitle: 'Digital campaign and social media video edits with crisp visual pacing.',
-    image: 'assets/project-5.svg',
-    client: 'Futurewater Digital, Trinetrix & Campaigns',
-    role: 'Video Editor',
-    deliverables: 'DaVinci Resolve, Adobe Premiere Pro, Promotional Videos',
-    overview:
-      'Edited promotional video content for digital campaigns and social media, combining visual pacing, typography, transitions, imagery, and branded elements.',
-    outcome:
-      'Delivered polished, digital-first video assets tailored for healthcare, startup, and service-focused client campaigns.'
-  },
-  'motion-graphics': {
-    title: 'Motion Graphics & Visual Adaptation',
-    category: 'Video Editing & Motion Graphics',
-    year: 'Selected Project',
-    subtitle: 'Dynamic motion-graphic storytelling and static-to-motion campaign adaptations.',
-    image: 'assets/project-6.svg',
-    client: 'JN10 Events & Digital Campaigns',
-    role: 'Motion & Multimedia Designer',
-    deliverables: 'Adobe After Effects, Photoshop, Illustrator, Social Video Content',
-    overview:
-      'Created motion-graphic content to make promotional messages more engaging and suitable for digital-first communication.',
-    outcome:
-      'Adapted creative assets between static and motion formats using After Effects, Photoshop, and Illustrator to maintain campaign consistency across platforms.'
-  },
   'graphic-casa-di-gelatos': {
     title: 'Casa Di Gelatos — Social & Brand Creatives',
     category: 'Graphic Design',
@@ -147,7 +133,7 @@ const CASE_STUDIES = {
   'graphic-ecoline': {
     title: 'Ecoline Clothing — Apparel & Accessories',
     category: 'Graphic Design',
-    year: '11 Creatives',
+    year: 'Selected Project',
     subtitle: 'E-commerce product banners, Valentine’s campaign drops, and Luxe Edition accessory creatives.',
     image: 'assets/portfolio/graphic/ecoline clothing/Collared T-Shirt 1.png',
     gallery: [
@@ -167,7 +153,7 @@ const CASE_STUDIES = {
     role: 'Graphic & E-Commerce Designer',
     deliverables: 'Product Launch Graphics, Seasonal Campaigns, Storefront Visuals',
     overview:
-      'Designed an 11-piece product and campaign creative suite covering apparel drops, Valentine’s specials, and vegan leather accessories.',
+      'Designed a product and campaign creative suite covering apparel drops, Valentine’s specials, and vegan leather accessories.',
     outcome:
       'Unified product storytelling across social feeds and catalog listings with crisp typography and lifestyle framing.'
   },
@@ -706,15 +692,19 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   projectCards.forEach((card) => {
+    const openCard = () => {
+      if (typeof window.openProjectView === 'function' && window.openProjectView(card.dataset.projectId)) return;
+      openModal(card.dataset.projectId);
+    };
     card.addEventListener('click', (e) => {
       if (e.target.closest('a')) return; // live-site link inside the card
-      openModal(card.dataset.projectId);
+      openCard();
     });
     card.addEventListener('keydown', (e) => {
       if (e.target.closest('a')) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openModal(card.dataset.projectId);
+        openCard();
       }
     });
   });
@@ -766,7 +756,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Tab') return;
 
-    const openOverlay = document.querySelector('.modal.is-open, .nav-overlay.is-open');
+    const openOverlay =
+      document.querySelector('.project-fs.is-open') ||
+      document.querySelector('.modal.is-open, .nav-overlay.is-open, .project-view.is-open');
     if (!openOverlay) return;
 
     const focusables = Array.from(openOverlay.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
@@ -2085,6 +2077,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const front = cards[order[0]];
         const pid = front && front.dataset.projectId;
         if (pid) {
+          if (typeof window.openProjectView === 'function' && window.openProjectView(pid)) return;
           const matchingCard = document.querySelector(`.project-card[data-project-id="${pid}"]`);
           if (matchingCard) matchingCard.click();
         }
@@ -2135,5 +2128,421 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 4200);
       });
     }
+  }
+
+  /* ==========================================================================
+     14. Graphic Design & Video / Motion — Project Files
+     Pinterest grid, full-size viewer, MacBook dock deck & file likes
+     ========================================================================== */
+  const projectView = document.getElementById('project-view');
+  const projectFs = document.getElementById('project-fs');
+  const projectGrid = document.getElementById('project-grid');
+  const projectCloseBtn = document.getElementById('project-view-close');
+  const projectViewBackdrop = document.getElementById('project-view-backdrop');
+  const projectViewTitle = document.getElementById('project-view-title');
+  const projectViewCategory = document.getElementById('project-view-category');
+  const projectFsClose = document.getElementById('project-fs-close');
+  const projectFsBackdrop = document.getElementById('project-fs-backdrop');
+  const projectFsImg = document.getElementById('project-fs-img');
+  const projectFsVideo = document.getElementById('project-fs-video');
+  const projectFsFrame = document.getElementById('project-fs-frame');
+  const projectFsStage = document.getElementById('project-fs-stage');
+  const projectFsPrev = document.getElementById('project-fs-prev');
+  const projectFsNext = document.getElementById('project-fs-next');
+  const projectDock = document.getElementById('project-dock');
+  const projectDockTrack = document.getElementById('project-dock-track');
+  const projectFsLikeBtn = document.getElementById('project-fs-like');
+  const detailClient = document.getElementById('project-detail-client');
+  const detailRole = document.getElementById('project-detail-role');
+  const detailDeliverables = document.getElementById('project-detail-deliverables');
+  const detailOverview = document.getElementById('project-detail-overview');
+  const detailOutcome = document.getElementById('project-detail-outcome');
+
+  const projectLikeKey = 'faheem-project-likes';
+  let projectLikes = {};
+  try {
+    const savedLikes = JSON.parse(localStorage.getItem(projectLikeKey) || '{}');
+    if (savedLikes && typeof savedLikes === 'object' && !Array.isArray(savedLikes)) projectLikes = savedLikes;
+  } catch {
+    projectLikes = {};
+  }
+
+  let activeProjectId = null;
+  let projectFiles = [];
+  let projectLikeEntries = [];
+  let dockItems = [];
+  let lastProjectFocus = null;
+  let fsIndex = 0;
+
+  const cleanFileLabel = (src) => {
+    const base = decodeURIComponent(src.split('/').pop()).replace(/\.(png|jpe?g|webp|mp4|webm|mov)$/i, '');
+    const label = base.replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return label || 'Project file';
+  };
+
+  const getProjectFiles = (data) => {
+    const files = [];
+    if (data && Array.isArray(data.gallery)) {
+      data.gallery.forEach((src) => files.push({ src, label: cleanFileLabel(src), type: 'image' }));
+    }
+    if (data && Array.isArray(data.videos)) {
+      data.videos.forEach((v) => files.push({ src: v.src, label: v.label || cleanFileLabel(v.src), type: 'video' }));
+    }
+    return files;
+  };
+
+  const getLiked = () =>
+    new Set(Array.isArray(projectLikes[activeProjectId]) ? projectLikes[activeProjectId] : []);
+
+  const saveProjectLikes = (liked) => {
+    if (!activeProjectId) return;
+    projectLikes[activeProjectId] = Array.from(liked);
+    try {
+      localStorage.setItem(projectLikeKey, JSON.stringify(projectLikes));
+    } catch {
+      /* storage unavailable */
+    }
+  };
+
+  const syncProjectLikes = () => {
+    const liked = getLiked();
+    projectLikeEntries.forEach(({ btn, index }) => {
+      const i = index();
+      const on = liked.has(i);
+      const file = projectFiles[i];
+      const label = file ? file.label : 'project file';
+      btn.classList.toggle('is-liked', on);
+      btn.setAttribute('aria-pressed', String(on));
+      btn.setAttribute('aria-label', on ? `Unlike ${label}` : `Like ${label}`);
+    });
+  };
+
+  const toggleProjectLike = (index, btn) => {
+    const liked = getLiked();
+    if (liked.has(index)) {
+      liked.delete(index);
+      btn.classList.remove('is-pop');
+    } else {
+      liked.add(index);
+      btn.classList.remove('is-pop');
+      void btn.offsetWidth;
+      btn.classList.add('is-pop');
+    }
+    saveProjectLikes(liked);
+    syncProjectLikes();
+  };
+
+  const LIKE_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4s-7.3-4.4-7.3-9.8A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.3 2.9c0 5.4-7.3 9.8-7.3 9.8z"/></svg>';
+
+  const pauseVideosIn = (root) => {
+    if (!root) return;
+    root.querySelectorAll('video').forEach((v) => {
+      try {
+        v.pause();
+      } catch {
+        /* ignore */
+      }
+    });
+  };
+
+  if (projectView && projectFs && projectGrid) {
+    const resetDockScale = () => {
+      dockItems.forEach((item, i) => {
+        item.style.transform = i === fsIndex ? 'translateY(-8px) scale(1.16)' : 'translateY(0) scale(1)';
+      });
+    };
+
+    const centerDock = () => {
+      if (!projectDock || !projectDockTrack) return;
+      const active = dockItems[fsIndex];
+      if (!active) return;
+      const shift = projectDockTrack.offsetWidth / 2 - (active.offsetLeft + active.offsetWidth / 2);
+      projectDockTrack.style.transform = `translateX(${shift}px)`;
+    };
+
+    const magnifyDock = () => {};
+
+    const handleDockMagnify = (clientX) => {
+      if (!projectDockTrack) return;
+      const pointer = clientX - projectDockTrack.getBoundingClientRect().left;
+      dockItems.forEach((item, i) => {
+        const center = item.offsetLeft + item.offsetWidth / 2;
+        const reach = Math.max(0, 1 - Math.abs(pointer - center) / 150);
+        const scale = (i === fsIndex ? 1.16 : 1) * (1 + 0.4 * reach * reach);
+        const rise = -8 * reach + (i === fsIndex ? -8 : 0);
+        item.style.transform = `translateY(${rise}px) scale(${scale})`;
+      });
+    };
+    void magnifyDock;
+
+    function showProjectFs(index, dir = 0) {
+      if (!projectFiles.length) return;
+      fsIndex = (index + projectFiles.length) % projectFiles.length;
+      const file = projectFiles[fsIndex];
+      if (projectFsStage) projectFsStage.classList.remove('is-zoomed');
+
+      if (file.type === 'video') {
+        if (projectFsImg) {
+          projectFsImg.hidden = true;
+          projectFsImg.removeAttribute('src');
+        }
+        if (projectFsVideo) {
+          projectFsVideo.hidden = false;
+          projectFsVideo.src = encodeURI(file.src);
+          const playAttempt = projectFsVideo.play();
+          if (playAttempt && typeof playAttempt.catch === 'function') playAttempt.catch(() => {});
+        }
+      } else {
+        if (projectFsVideo) {
+          try {
+            projectFsVideo.pause();
+          } catch {
+            /* ignore */
+          }
+          projectFsVideo.hidden = true;
+          projectFsVideo.removeAttribute('src');
+          if (typeof projectFsVideo.load === 'function') projectFsVideo.load();
+        }
+        if (projectFsImg) {
+          projectFsImg.hidden = false;
+          projectFsImg.src = encodeURI(file.src);
+          projectFsImg.alt = `${file.label} — project file`;
+        }
+      }
+
+      if (projectFsFrame) {
+        projectFsFrame.classList.remove('is-next', 'is-prev');
+        if (dir) {
+          void projectFsFrame.offsetWidth;
+          projectFsFrame.classList.add(dir > 0 ? 'is-next' : 'is-prev');
+        }
+      }
+      dockItems.forEach((item, i) => item.classList.toggle('is-active', i === fsIndex));
+      centerDock();
+      resetDockScale();
+      syncProjectLikes();
+    }
+
+    function openProjectFs(index, dir = 0) {
+      if (!projectFiles.length) return;
+      fsIndex = (index + projectFiles.length) % projectFiles.length;
+      projectFs.classList.add('is-open');
+      projectFs.setAttribute('aria-hidden', 'false');
+      showProjectFs(fsIndex, dir || 1);
+      if (projectFsClose) projectFsClose.focus();
+    }
+
+    function closeProjectFs(silent = false) {
+      if (!projectFs.classList.contains('is-open')) return;
+      projectFs.classList.remove('is-open');
+      projectFs.setAttribute('aria-hidden', 'true');
+      if (projectFsVideo) {
+        try {
+          projectFsVideo.pause();
+        } catch {
+          /* ignore */
+        }
+      }
+      if (!silent) {
+        const tileBtn = projectGrid.querySelectorAll('.project-tile__open')[fsIndex];
+        if (tileBtn) tileBtn.focus();
+      }
+    }
+
+    function buildProjectGrid(data, files) {
+      projectGrid.innerHTML = '';
+      files.forEach((file, index) => {
+        const tile = document.createElement('article');
+        tile.className = 'project-tile';
+        tile.style.animationDelay = `${Math.min(index * 45, 400)}ms`;
+
+        const openBtn = document.createElement('button');
+        openBtn.type = 'button';
+        openBtn.className = 'project-tile__open';
+        openBtn.setAttribute('aria-label', `Open ${file.label} at full size`);
+
+        if (file.type === 'video') {
+          const vid = document.createElement('video');
+          vid.src = encodeURI(file.src);
+          vid.muted = true;
+          vid.loop = true;
+          vid.playsInline = true;
+          vid.preload = 'metadata';
+          openBtn.appendChild(vid);
+
+          const badge = document.createElement('span');
+          badge.className = 'project-tile__badge';
+          badge.innerHTML =
+            '<svg width="9" height="10" viewBox="0 0 9 10" fill="currentColor" aria-hidden="true"><path d="M0 0L9 5L0 10Z"/></svg>Video';
+          tile.appendChild(badge);
+
+          tile.addEventListener('mouseenter', () => {
+            if (prefersReducedMotion) return;
+            vid.play().catch(() => {});
+          });
+          tile.addEventListener('mouseleave', () => {
+            vid.pause();
+            try {
+              vid.currentTime = 0;
+            } catch {
+              /* ignore */
+            }
+          });
+        } else {
+          const img = document.createElement('img');
+          img.src = encodeURI(file.src);
+          img.alt = `${file.label} — ${data.title}`;
+          openBtn.appendChild(img);
+        }
+
+        openBtn.addEventListener('click', () => openProjectFs(index, 1));
+        tile.appendChild(openBtn);
+
+        const likeBtn = document.createElement('button');
+        likeBtn.type = 'button';
+        likeBtn.className = 'project-like';
+        likeBtn.setAttribute('aria-pressed', 'false');
+        likeBtn.setAttribute('aria-label', `Like ${file.label}`);
+        likeBtn.innerHTML = LIKE_SVG;
+        likeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleProjectLike(index, likeBtn);
+        });
+        projectLikeEntries.push({ btn: likeBtn, index: () => index });
+        tile.appendChild(likeBtn);
+
+        projectGrid.appendChild(tile);
+      });
+    }
+
+    function buildProjectDock(files) {
+      dockItems = [];
+      if (!projectDockTrack) return;
+      projectDockTrack.innerHTML = '';
+      projectDockTrack.style.transform = 'translateX(0)';
+      files.forEach((file, index) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'project-dock__item';
+        item.setAttribute('aria-label', `Show ${file.label}`);
+        if (file.type === 'video') {
+          const vid = document.createElement('video');
+          vid.src = encodeURI(file.src);
+          vid.muted = true;
+          vid.playsInline = true;
+          vid.preload = 'metadata';
+          item.appendChild(vid);
+        } else {
+          const thumb = document.createElement('img');
+          thumb.src = encodeURI(file.src);
+          thumb.alt = '';
+          item.appendChild(thumb);
+        }
+        item.addEventListener('click', () => openProjectFs(index, index >= fsIndex ? 1 : -1));
+        projectDockTrack.appendChild(item);
+        dockItems.push(item);
+      });
+    }
+
+    function openProjectView(projectId) {
+      const data = projectId ? CASE_STUDIES[projectId] : null;
+      const files = getProjectFiles(data);
+      if (!data || !files.length || !projectView) return false;
+
+      if (projectFs.classList.contains('is-open')) closeProjectFs(true);
+      activeProjectId = projectId;
+      projectFiles = files;
+      projectLikeEntries = [];
+      dockItems = [];
+      fsIndex = 0;
+      lastProjectFocus = document.activeElement;
+
+      if (projectViewTitle) {
+        const shortTitle = data.title.split(' — ')[0].trim();
+        const words = shortTitle.split(' ');
+        const last = words.pop();
+        projectViewTitle.innerHTML = words.length
+          ? `${words.join(' ')} <em class="serif-italic">${last}</em>`
+          : `<em class="serif-italic">${last}</em>`;
+      }
+      if (projectViewCategory) projectViewCategory.textContent = data.category || '';
+      if (detailClient) detailClient.textContent = data.client || '—';
+      if (detailRole) detailRole.textContent = data.role || '—';
+      if (detailDeliverables) detailDeliverables.textContent = data.deliverables || '—';
+      if (detailOverview) detailOverview.textContent = data.overview || '';
+      if (detailOutcome) detailOutcome.textContent = data.outcome || '';
+
+      buildProjectGrid(data, files);
+      buildProjectDock(files);
+
+      if (projectFsLikeBtn) {
+        projectLikeEntries.push({ btn: projectFsLikeBtn, index: () => fsIndex });
+      }
+
+      syncProjectLikes();
+      projectView.classList.add('is-open');
+      projectView.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (projectCloseBtn) projectCloseBtn.focus();
+      return true;
+    }
+
+    function closeProjectView() {
+      if (!projectView.classList.contains('is-open')) return;
+      closeProjectFs(true);
+      pauseVideosIn(projectView);
+      pauseVideosIn(projectFs);
+      projectView.classList.remove('is-open');
+      projectView.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      restoreFocus(lastProjectFocus);
+    }
+
+    /* Expose for the project card and deck handlers (defined earlier) */
+    window.openProjectView = openProjectView;
+
+    if (projectCloseBtn) projectCloseBtn.addEventListener('click', closeProjectView);
+    if (projectViewBackdrop) projectViewBackdrop.addEventListener('click', closeProjectView);
+    if (projectFsClose) projectFsClose.addEventListener('click', () => closeProjectFs());
+    if (projectFsBackdrop) projectFsBackdrop.addEventListener('click', () => closeProjectFs());
+    if (projectFsPrev) projectFsPrev.addEventListener('click', () => showProjectFs(fsIndex - 1, -1));
+    if (projectFsNext) projectFsNext.addEventListener('click', () => showProjectFs(fsIndex + 1, 1));
+    if (projectFsLikeBtn) {
+      projectFsLikeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleProjectLike(fsIndex, projectFsLikeBtn);
+      });
+    }
+    if (projectFsImg && projectFsStage) {
+      projectFsImg.addEventListener('click', () => projectFsStage.classList.toggle('is-zoomed'));
+    }
+    if (projectDock && projectDockTrack) {
+      projectDock.addEventListener('mousemove', (e) => handleDockMagnify(e.clientX));
+      projectDock.addEventListener('mouseleave', resetDockScale);
+    }
+
+    window.addEventListener('resize', () => {
+      if (projectFs.classList.contains('is-open')) centerDock();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!projectView.classList.contains('is-open')) return;
+      const fsOpen = projectFs.classList.contains('is-open');
+      if (e.key === 'Escape') {
+        if (fsOpen) {
+          e.stopPropagation();
+          closeProjectFs();
+        } else {
+          closeProjectView();
+        }
+      } else if (fsOpen && e.key === 'ArrowRight') {
+        e.preventDefault();
+        showProjectFs(fsIndex + 1, 1);
+      } else if (fsOpen && e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showProjectFs(fsIndex - 1, -1);
+      }
+    });
   }
 });

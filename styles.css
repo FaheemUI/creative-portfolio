@@ -3,6 +3,7 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
   --bg: #0a0a0b;
   --bg-elevated: #121215;
   --bg-card: #151518;
@@ -25,6 +26,27 @@
   --radius-sm: 4px;
   --radius-md: 10px;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   Light Theme — applied by adding [data-theme="light"] to <html>
+   (toggled from the nav bar; choice is remembered in localStorage)
+   ========================================================================== */
+html[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #f5f4f0;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --border: rgba(10, 10, 11, 0.1);
+  --border-hover: rgba(10, 10, 11, 0.26);
+
+  --text: #16161a;
+  --text-muted: #5e5e66;
+  --text-dim: #86868e;
+
+  --accent: #8a6a3f; /* Champagne deepened so it holds contrast on light */
+  --accent-soft: rgba(138, 106, 63, 0.12);
 }
 
 /* Reset & Base */
@@ -246,6 +268,56 @@ button {
 @keyframes pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+/* Theme Toggle (dark <-> light) — sits before the Schedule Meeting CTA */
+.theme-toggle {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border-hover);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease-out-expo), border-color 0.25s ease, color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: rotate(35deg) scale(1.05);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-toggle__icon {
+  grid-area: 1 / 1;
+  display: block;
+}
+
+/* Dark (default) shows the sun = "switch to light"; light shows the moon */
+.theme-toggle__icon--moon {
+  display: none;
+}
+
+html[data-theme='light'] .theme-toggle__icon--moon {
+  display: block;
+}
+
+html[data-theme='light'] .theme-toggle__icon--sun {
+  display: none;
+}
+
+html[data-theme='light'] .theme-toggle {
+  background: var(--accent-soft);
 }
 
 /* Sleek Burger Button (Desktop & Mobile) */
@@ -2457,11 +2529,699 @@ button {
   transform: translateY(-1px);
 }
 
+.modal__header .modal__subtitle {
+  margin-bottom: 1.1rem;
+}
+
 .modal__live {
-  margin-top: 1rem;
+  margin-top: 0;
+  margin-bottom: 1.85rem;
   width: fit-content;
 }
 
 .modal__live[hidden] {
   display: none;
+}
+
+/* ==========================================================================
+   Project Files Viewer
+   Pinterest-style grid, full-size viewer with dock deck & file likes
+   ========================================================================== */
+.project-view {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.project-view.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.35s ease;
+}
+
+.project-view__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 6, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+.project-view__panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(0.85rem, 3vw, 2.5rem) 3rem;
+}
+
+.project-view__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1500px;
+  margin: 0 auto 1.25rem;
+}
+
+.project-view__title {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  margin-top: 0.35rem;
+}
+
+.project-view__close,
+.project-fs__close,
+.project-fs__nav {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border-hover);
+  background: rgba(20, 20, 24, 0.75);
+  color: var(--text);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.project-view__close {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+}
+
+.project-view__close:hover,
+.project-fs__close:hover,
+.project-fs__nav:hover {
+  border-color: var(--accent);
+  background: rgba(217, 195, 163, 0.12);
+}
+
+.project-view__close:hover {
+  transform: rotate(90deg);
+}
+
+/* Pinterest-style masonry grid of project files */
+.project-grid {
+  columns: 4;
+  column-gap: 14px;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1100px) {
+  .project-grid {
+    columns: 3;
+  }
+}
+
+@media (max-width: 680px) {
+  .project-grid {
+    columns: 2;
+    column-gap: 10px;
+  }
+}
+
+.project-tile {
+  position: relative;
+  break-inside: avoid;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.project-view.is-open .project-tile {
+  animation: projectTileIn 0.55s var(--ease-out-expo) forwards;
+}
+
+@keyframes projectTileIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.project-tile__open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.project-tile__open img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.project-tile:hover .project-tile__open img {
+  transform: scale(1.03);
+}
+
+.project-tile__open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+@media (max-width: 680px) {
+  .project-tile {
+    margin-bottom: 10px;
+    border-radius: 12px;
+  }
+}
+
+.project-view__details {
+  max-width: 1500px;
+  margin: 2.75rem auto 0;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 760px) {
+  .project-view__details {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+}
+
+/* Like button on each project file */
+.project-like {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(10, 10, 12, 0.55);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  overflow: visible;
+  transition: transform 0.25s var(--ease-out-expo), border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.project-like svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.project-like:hover {
+  transform: scale(1.08);
+  border-color: var(--accent);
+}
+
+.project-like.is-liked {
+  color: #ff3b5c;
+  border-color: rgba(255, 59, 92, 0.65);
+  background: rgba(255, 59, 92, 0.18);
+}
+
+.project-like.is-liked svg {
+  fill: #ff3b5c;
+  stroke: #ff3b5c;
+}
+
+.project-like.is-pop {
+  animation: projectLikePop 0.45s var(--ease-out-expo);
+}
+
+.project-like.is-pop::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid #ff3b5c;
+  pointer-events: none;
+  animation: projectLikeRing 0.5s ease-out forwards;
+}
+
+@keyframes projectLikePop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.28); }
+  65% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+@keyframes projectLikeRing {
+  0% { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+/* Full-size project file viewer */
+.project-fs {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.project-fs.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.3s ease;
+}
+
+.project-fs__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 6, 0.97);
+}
+
+.project-fs__close {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.25rem;
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+}
+
+.project-fs__close:hover {
+  transform: rotate(90deg);
+}
+
+.project-fs__stage {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem clamp(3rem, 6vw, 5rem) 1rem;
+  perspective: 1400px;
+}
+
+.project-fs__stage.is-zoomed {
+  align-items: flex-start;
+  justify-content: flex-start;
+  overflow: auto;
+  padding: 4.5rem 2rem 1.5rem;
+}
+
+.project-fs__frame {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.project-fs__frame img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 96vw);
+  max-height: 68vh;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  user-select: none;
+  cursor: zoom-in;
+}
+
+.project-fs__stage.is-zoomed .project-fs__frame img {
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+.project-fs__frame.is-next {
+  animation: ecolineFsNext 0.45s var(--ease-out-expo);
+}
+
+.project-fs__frame.is-prev {
+  animation: ecolineFsPrev 0.45s var(--ease-out-expo);
+}
+
+@keyframes ecolineFsNext {
+  0% { opacity: 0; transform: translateX(48px) rotateY(-9deg) scale(0.97); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes ecolineFsPrev {
+  0% { opacity: 0; transform: translateX(-48px) rotateY(9deg) scale(0.97); }
+  100% { opacity: 1; transform: none; }
+}
+
+.project-fs__nav {
+  position: absolute;
+  top: 40%;
+  z-index: 4;
+  width: 46px;
+  height: 46px;
+  transform: translateY(-50%);
+}
+
+.project-fs__nav--prev {
+  left: clamp(0.6rem, 2vw, 1.75rem);
+}
+
+.project-fs__nav--next {
+  right: clamp(0.6rem, 2vw, 1.75rem);
+}
+
+.project-fs__nav--prev:hover {
+  transform: translateY(-50%) translateX(-3px);
+}
+
+.project-fs__nav--next:hover {
+  transform: translateY(-50%) translateX(3px);
+}
+
+.project-fs .project-like {
+  position: absolute;
+  top: 1.1rem;
+  right: 4.9rem;
+  z-index: 4;
+  width: 42px;
+  height: 42px;
+}
+
+.project-fs .project-like svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* MacBook-style dock deck for project files */
+.project-dock {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 34px 1rem 1.1rem;
+  overflow: hidden;
+}
+
+.project-dock__track {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 80px;
+  padding: 0 16px;
+  border-radius: 22px;
+  background: rgba(22, 22, 26, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  transition: transform 0.45s var(--ease-out-expo);
+  will-change: transform;
+}
+
+.project-dock__item {
+  position: relative;
+  flex: 0 0 auto;
+  width: 60px;
+  height: 46px;
+  margin-bottom: 13px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #111;
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: transform 0.28s var(--ease-out-expo), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-dock__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Light Theme — component fixes for surfaces that were hardcoded dark
+   (canvas visuals — game, hero stage, skills viz — intentionally stay dark)
+   ========================================================================== */
+
+/* Chrome & overlays */
+html[data-theme='light'] .header {
+  background: rgba(245, 244, 240, 0.84);
+}
+
+html[data-theme='light'] .nav-overlay {
+  background: rgba(245, 244, 240, 0.97);
+}
+
+html[data-theme='light'] .modal__backdrop {
+  background: rgba(12, 12, 12, 0.55);
+}
+
+/* Project view reads as a page, so its backdrop lightens with the theme */
+html[data-theme='light'] .project-view__backdrop {
+  background: rgba(245, 244, 240, 0.97);
+}
+
+html[data-theme='light'] .project-view__close {
+  background: rgba(245, 244, 240, 0.9);
+  color: #16161a;
+}
+
+html[data-theme='light'] .project-view__close:hover {
+  background: rgba(138, 106, 63, 0.14);
+}
+
+/* The fullscreen file viewer keeps its dark lightbox in both themes,
+   so its controls need a fixed light label instead of var(--text) */
+html[data-theme='light'] .project-fs__close,
+html[data-theme='light'] .project-fs__nav {
+  background: rgba(20, 20, 24, 0.8);
+  color: #f4f4f0;
+}
+
+/* Dark chrome that stays dark in light mode needs a fixed light label */
+html[data-theme='light'] .hero-node,
+html[data-theme='light'] .work-deck__btn {
+  color: #f4f4f0;
+}
+
+html[data-theme='light'] .reward-toast__text p,
+html[data-theme='light'] .reward-toast .btn--ghost {
+  color: #f4f4f0;
+}
+
+html[data-theme='light'] .reward-toast .btn--ghost {
+  border-color: rgba(244, 244, 240, 0.35);
+}
+
+/* Scroll rail dot */
+html[data-theme='light'] .rail-dot {
+  background: rgba(10, 10, 11, 0.22);
+}
+
+/* Capability cards & chips */
+html[data-theme='light'] .capability-card {
+  background: linear-gradient(180deg, rgba(10, 10, 11, 0.022), transparent);
+}
+
+html[data-theme='light'] .tool-chip:hover {
+  background: rgba(10, 10, 11, 0.045);
+}
+
+html[data-theme='light'] .email-copy-btn__badge {
+  background: rgba(10, 10, 11, 0.06);
+}
+
+/* Accent-backed buttons keep a legible label on the deepened champagne */
+html[data-theme='light'] .btn--primary:hover,
+html[data-theme='light'] .btn--primary:focus-visible {
+  color: #141417;
+}
+
+html[data-theme='light'] .work-deck__btn--next,
+html[data-theme='light'] .modal__media-tab:hover,
+html[data-theme='light'] .modal__media-tab.is-active {
+  color: #ffffff;
+}
+
+html[data-theme='light'] .work-deck__btn--next:hover,
+html[data-theme='light'] .work-deck__btn--next:focus-visible {
+  color: #0a0a0b;
+}
+
+/* Media scrims stay dark so labels remain readable over photos */
+html[data-theme='light'] .project-card__overlay .mono-label,
+html[data-theme='light'] .deck-card__meta,
+html[data-theme='light'] .deck-card__meta .mono-label {
+  color: #f4f4f0;
+}
+
+html[data-theme='light'] .deck-card__meta .mono-label {
+  color: #a9a9b0;
+}
+
+/* Light letterbox behind gallery images / PDF frames */
+html[data-theme='light'] .modal__image-wrap--scroll,
+html[data-theme='light'] .modal__image-wrap--media {
+  background: #ecebe7;
+}
+
+html[data-theme='light'] .modal__pdf-frame {
+  background: #f1f0ec;
+}
+
+.project-dock__item::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateX(-50%) scale(0);
+  transition: transform 0.25s ease;
+}
+
+.project-dock__item.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px rgba(217, 195, 163, 0.24);
+}
+
+.project-dock__item.is-active::after {
+  transform: translateX(-50%) scale(1);
+}
+
+.project-dock__item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 680px) {
+  .project-dock__item {
+    width: 48px;
+    height: 38px;
+  }
+  .project-dock__track {
+    height: 68px;
+    gap: 6px;
+    padding: 0 12px;
+  }
+  .project-fs__nav {
+    top: auto;
+    bottom: 118px;
+    transform: none;
+    width: 40px;
+    height: 40px;
+  }
+  .project-fs__nav--prev:hover,
+  .project-fs__nav--next:hover {
+    transform: none;
+  }
+  .project-fs .project-like {
+    right: 4.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-tile,
+  .project-view.is-open .project-tile {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .project-fs__frame.is-next,
+  .project-fs__frame.is-prev,
+  .project-like.is-pop,
+  .project-like.is-pop::after {
+    animation: none;
+  }
+  .project-dock__track,
+  .project-dock__item {
+    transition: none;
+  }
+}
+
+
+/* Video project files (grid tiles, viewer & dock) */
+.project-tile__open video {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.project-tile__badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(10, 10, 12, 0.62);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.project-fs__video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(100%, 96vw);
+  max-height: 68vh;
+  border-radius: 6px;
+  background: #000;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+
+.project-fs__video[hidden],
+.project-fs__frame img[hidden] {
+  display: none;
+}
+
+.project-fs__stage.is-zoomed .project-fs__video {
+  max-width: none;
+  max-height: none;
+}
+
+.project-dock__item video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 9px;
+  pointer-events: none;
 }

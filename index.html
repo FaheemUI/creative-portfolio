@@ -14,6 +14,14 @@
   <link rel="icon" href="favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <script>
+    /* Restore the saved theme before first paint (no flash of the wrong theme) */
+    try {
+      if (localStorage.getItem('fj-theme') === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -56,6 +64,16 @@
       </a>
 
       <div class="header__right">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" aria-pressed="false" title="Switch to light theme">
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3.2" stroke="currentColor" stroke-width="1.2" />
+            <path d="M8 1.2v1.7M8 13.1v1.7M14.8 8h-1.7M2.9 8H1.2M12.8 3.2l-1.2 1.2M4.4 11.6l-1.2 1.2M12.8 12.8l-1.2-1.2M4.4 4.4 3.2 3.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.6 9.7A5.7 5.7 0 0 1 6.3 2.4a5.7 5.7 0 1 0 7.3 7.3Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+          </svg>
+        </button>
+
         <button type="button" class="btn btn--ghost btn--sm header-cta" id="open-booking-btn">
           <span>Schedule Meeting</span>
         </button>
@@ -141,7 +159,7 @@
             </div>
           </div>
 
-          <!-- Right_V3: Mini Canvas Game &mdash; Pixel Catcher -->
+          <!-- Right: Interactive Mini Match Game -->
           <div class="hero__game reveal" id="hero-game" aria-label="Interactive mini game">
             <div class="game-wrap" id="game-wrap">
               <canvas class="game-canvas" id="game-canvas" aria-label="Design element catcher game"></canvas>
@@ -299,47 +317,63 @@
           </p>
         </div>
 
-        <div class="projects-grid">
+        <div class="projects-grid projects-grid--three">
           <!-- Design 1 -->
-          <article class="project-card reveal" data-project-id="brand-systems" tabindex="0" role="button" aria-label="View Logo Design and Brand Identity Systems case study">
+                    <article class="project-card reveal" data-project-id="graphic-casa-di-gelatos" tabindex="0" role="button" aria-label="View Casa Di Gelatos creatives">
             <div class="project-card__media">
-              <img src="assets/project-2.jpg" alt="Logo Design and Brand Identity Systems visual" loading="lazy" />
+              <img src="assets/portfolio/graphic/Casa%20Di%20Gelatos/01.jpg" alt="Casa Di Gelatos social media creative" loading="lazy" />
               <div class="project-card__overlay">
-                <span class="mono-label">Open Case Study</span>
+                <span class="mono-label">View project</span>
               </div>
             </div>
             <div class="project-card__info">
               <div class="project-card__top">
-                <h3 class="project-card__title">Logo Design &amp; Brand Identity</h3>
-                <span class="mono-label">Branding</span>
+                <h3 class="project-card__title">Casa Di Gelatos</h3>
+                <span class="mono-label">Graphic</span>
               </div>
-              <p class="project-card__desc">Original logo concepts created from scratch &mdash; exploring typography, form, proportion, and cohesive visual identity systems for startups and digital brands.</p>
+              <p class="project-card__desc">Artisanal dessert and gelato social campaign visuals crafted for flavor appeal and brand recall.</p>
               <div class="project-card__tags">
-                <span>Logo Design</span>
-                <span>Visual Identity</span>
-                <span>Illustrator</span>
+                <span>Social Media</span>
               </div>
             </div>
           </article>
 
           <!-- Design 2 -->
-          <article class="project-card reveal" data-project-id="campaign-creatives" tabindex="0" role="button" aria-label="View Marketing, Social and Event Creatives case study">
+                    <article class="project-card reveal" data-project-id="graphic-ecoline" tabindex="0" role="button" aria-label="Open Ecoline Clothing project">
             <div class="project-card__media">
-              <img src="assets/project-3.jpg" alt="Marketing, Social and Event Creatives visual" loading="lazy" />
+              <img src="assets/portfolio/graphic/ecoline%20clothing/Collared%20T-Shirt%201.png" alt="Ecoline Clothing apparel creative" loading="lazy" />
               <div class="project-card__overlay">
-                <span class="mono-label">Open Case Study</span>
+                <span class="mono-label">View project</span>
               </div>
             </div>
             <div class="project-card__info">
               <div class="project-card__top">
-                <h3 class="project-card__title">Marketing, Social &amp; Event Creatives</h3>
-                <span class="mono-label">Graphic Design</span>
+                <h3 class="project-card__title">Ecoline Clothing</h3>
+                <span class="mono-label">Graphic</span>
               </div>
-              <p class="project-card__desc">Promotional graphics, event posters, and social media campaign visuals crafted for healthcare, startup, and event clients with consistent brand hierarchy.</p>
+              <p class="project-card__desc">Apparel launch banners, seasonal drops, and Luxe Edition vegan leather accessory creatives.</p>
               <div class="project-card__tags">
-                <span>Social Media</span>
-                <span>Event Branding</span>
-                <span>Photoshop</span>
+                <span>E-Commerce</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Design 3 -->
+                    <article class="project-card reveal" data-project-id="graphic-evara" tabindex="0" role="button" aria-label="View Evara campaign creatives">
+            <div class="project-card__media">
+              <img src="assets/portfolio/graphic/evara/03.jpg" alt="Evara brand campaign creative" loading="lazy" />
+              <div class="project-card__overlay">
+                <span class="mono-label">View project</span>
+              </div>
+            </div>
+            <div class="project-card__info">
+              <div class="project-card__top">
+                <h3 class="project-card__title">Evara</h3>
+                <span class="mono-label">Graphic</span>
+              </div>
+              <p class="project-card__desc">Cohesive brand campaign balancing editorial layout, warm lighting, and product focus.</p>
+              <div class="project-card__tags">
+                <span>Campaign</span>
               </div>
             </div>
           </article>
@@ -369,47 +403,64 @@
           </p>
         </div>
 
-        <div class="projects-grid">
+        <div class="projects-grid projects-grid--three">
           <!-- Editing 1 -->
-          <article class="project-card reveal" data-project-id="video-editing" tabindex="0" role="button" aria-label="View Promotional Video Editing case study">
+                    <article class="project-card reveal" data-project-id="video-ai" tabindex="0" role="button" aria-label="Watch AI Commercial Video">
             <div class="project-card__media">
-              <img src="assets/project-5.svg" alt="Promotional Video Editing timeline visual" loading="lazy" />
+              <video src="assets/portfolio/video/AI/final.mp4" muted loop playsinline preload="metadata"></video>
               <div class="project-card__overlay">
-                <span class="mono-label">Open Case Study</span>
+                <span class="mono-label">View project</span>
               </div>
             </div>
             <div class="project-card__info">
               <div class="project-card__top">
-                <h3 class="project-card__title">Promotional Video Editing</h3>
-                <span class="mono-label">Video Editing</span>
+                <h3 class="project-card__title">AI Commercial Video</h3>
+                <span class="mono-label">AI Video</span>
               </div>
-              <p class="project-card__desc">Digital campaign and social media video edits combining sharp visual pacing, clean transitions, typography, and branded storytelling.</p>
+              <p class="project-card__desc">Generative AI video production combining visual direction, tight pacing, and sound design.</p>
               <div class="project-card__tags">
-                <span>DaVinci Resolve</span>
-                <span>Premiere Pro</span>
-                <span>Campaign Video</span>
+                <span>AI Video</span>
+                <span>Direction</span>
               </div>
             </div>
           </article>
 
           <!-- Editing 2 -->
-          <article class="project-card reveal" data-project-id="motion-graphics" tabindex="0" role="button" aria-label="View Motion Graphics and Digital Content case study">
+                    <article class="project-card reveal" data-project-id="video-influencer" tabindex="0" role="button" aria-label="Watch Influencer Campaign Edits">
             <div class="project-card__media">
-              <img src="assets/project-6.svg" alt="Motion Graphics keyframe and easing curve visual" loading="lazy" />
+              <video src="assets/portfolio/video/Influencer/Angel%20x%20TTE%2001.mp4" muted loop playsinline preload="metadata"></video>
               <div class="project-card__overlay">
-                <span class="mono-label">Open Case Study</span>
+                <span class="mono-label">View project</span>
               </div>
             </div>
             <div class="project-card__info">
               <div class="project-card__top">
-                <h3 class="project-card__title">Motion Graphics &amp; Visual Adaptation</h3>
+                <h3 class="project-card__title">Influencer Campaign Edits</h3>
+                <span class="mono-label">Video</span>
+              </div>
+              <p class="project-card__desc">Creator-led promotional reels edited for retention, hooks, and brand integration (TTE &amp; Lakme).</p>
+              <div class="project-card__tags">
+                <span>TTE &amp; Lakme</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Editing 3 -->
+                    <article class="project-card reveal" data-project-id="video-motion" tabindex="0" role="button" aria-label="Watch Motion Graphics and Brand Reels">
+            <div class="project-card__media">
+              <video src="assets/portfolio/video/Motion/Trinetrix.mp4" muted loop playsinline preload="metadata"></video>
+              <div class="project-card__overlay">
+                <span class="mono-label">View project</span>
+              </div>
+            </div>
+            <div class="project-card__info">
+              <div class="project-card__top">
+                <h3 class="project-card__title">Motion Graphics &amp; Brand Reels</h3>
                 <span class="mono-label">Motion</span>
               </div>
-              <p class="project-card__desc">Engaging motion-graphic assets and static-to-motion campaign adaptations built to keep brand communication consistent across platforms.</p>
+              <p class="project-card__desc">Kinetic brand animations, logo reveals, and promotional reels (Trinetrix, Syncorb &amp; more).</p>
               <div class="project-card__tags">
                 <span>After Effects</span>
-                <span>Motion Graphics</span>
-                <span>Social Video</span>
               </div>
             </div>
           </article>
@@ -580,6 +631,7 @@
           </div>
           <h2 class="modal__title" id="modal-title">Project Title</h2>
           <p class="modal__subtitle" id="modal-subtitle">Project subtitle</p>
+          <a class="btn btn--primary btn--sm modal__live" id="modal-live" href="#" target="_blank" rel="noopener" hidden><span>Visit Live Site &nearr;</span></a>
         </div>
 
         <div class="modal__image-wrap">
@@ -665,6 +717,74 @@
           </a>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Project Files Viewer: Pinterest grid + full-size viewer -->
+  <div class="project-view" id="project-view" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="project-view-title">
+    <div class="project-view__backdrop" id="project-view-backdrop"></div>
+    <div class="project-view__panel" role="document">
+      <header class="project-view__head">
+        <div>
+          <span class="mono-label" id="project-view-category">Graphic Design</span>
+          <h2 class="project-view__title" id="project-view-title"></h2>
+        </div>
+        <button type="button" class="project-view__close" id="project-view-close" aria-label="Close Ecoline Clothing">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+      <div class="project-grid" id="project-grid"></div>
+
+      <div class="project-view__details modal__details">
+        <div class="modal__specs">
+          <div class="spec">
+            <span class="mono-label">Domain</span>
+            <span id="project-detail-client"></span>
+          </div>
+          <div class="spec">
+            <span class="mono-label">Role</span>
+            <span id="project-detail-role"></span>
+          </div>
+          <div class="spec">
+            <span class="mono-label">Tools &amp; Deliverables</span>
+            <span id="project-detail-deliverables"></span>
+          </div>
+        </div>
+        <div class="modal__narrative">
+          <h3>Approach &amp; Execution</h3>
+          <p id="project-detail-overview"></p>
+          <p id="project-detail-outcome"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-fs" id="project-fs" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Ecoline Clothing project file">
+    <div class="project-fs__backdrop" id="project-fs-backdrop"></div>
+    <button type="button" class="project-fs__close" id="project-fs-close" aria-label="Close project file">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <button type="button" class="project-like project-fs__like" id="project-fs-like" aria-pressed="false" aria-label="Like this project file">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4s-7.3-4.4-7.3-9.8A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.3 2.9c0 5.4-7.3 9.8-7.3 9.8z"/></svg>
+    </button>
+    <div class="project-fs__stage" id="project-fs-stage">
+      <figure class="project-fs__frame" id="project-fs-frame">
+        <img src="" alt="" id="project-fs-img" draggable="false" decoding="async" />
+        <video id="project-fs-video" class="project-fs__video" controls playsinline preload="metadata" hidden></video>
+      </figure>
+    </div>
+    <button type="button" class="project-fs__nav project-fs__nav--prev" id="project-fs-prev" aria-label="Previous project file">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="project-fs__nav project-fs__nav--next" id="project-fs-next" aria-label="Next project file">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="project-dock" id="project-dock" aria-label="Project files deck">
+      <div class="project-dock__track" id="project-dock-track"></div>
     </div>
   </div>
 
