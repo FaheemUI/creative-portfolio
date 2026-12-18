@@ -1225,12 +1225,6 @@ html[data-theme='light'] .theme-toggle {
   gap: 1.25rem;
 }
 
-.tools-strip__items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-
 .tools-strip__items span,
 .tool-chip {
   font-family: var(--font-mono);
@@ -1324,6 +1318,70 @@ html[data-theme='light'] .theme-toggle {
 
   .tools-marquee {
     width: 100%;
+  }
+
+  .tools-strip--rows {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .tools-rows {
+    width: 100%;
+  }
+}
+
+/* Skills: three tool rows scrolling in alternating directions with an edge fade */
+.tools-strip--rows {
+  align-items: center;
+}
+
+.tools-rows {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.tools-row {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.tools-row__track {
+  display: flex;
+  width: max-content;
+  animation: toolsRowScroll 52s linear infinite;
+}
+
+.tools-row--reverse .tools-row__track {
+  animation-direction: reverse;
+}
+
+.tools-rows .tools-row:nth-child(2) .tools-row__track {
+  animation-duration: 64s;
+}
+
+.tools-rows .tools-row:nth-child(3) .tools-row__track {
+  animation-duration: 44s;
+}
+
+.tools-row__group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-right: 0.65rem;
+}
+
+@keyframes toolsRowScroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-row__track {
+    animation: none;
   }
 }
 
