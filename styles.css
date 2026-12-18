@@ -1228,16 +1228,17 @@ html[data-theme='light'] .theme-toggle {
 .tools-strip__items span,
 .tool-chip {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
   letter-spacing: 0.04em;
   color: var(--text);
-  padding: 0.45rem 0.95rem;
+  padding: 1rem 1.05rem;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--bg-elevated);
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 1rem;
   white-space: nowrap;
   transition: border-color 0.28s ease, background 0.28s ease, transform 0.28s var(--ease-out-expo);
 }
@@ -1249,27 +1250,25 @@ html[data-theme='light'] .theme-toggle {
 }
 
 .tool-chip__logo {
-  width: 18px;
-  height: 18px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
   flex-shrink: 0;
-  filter: grayscale(1) brightness(0) invert(0.82);
-  opacity: 0.78;
-  transition: filter 0.28s ease, opacity 0.28s ease, transform 0.28s var(--ease-out-expo);
+  transition: filter 0.28s ease, transform 0.28s var(--ease-out-expo);
 }
 
 .tool-chip:hover .tool-chip__logo {
-  filter: none;
-  opacity: 1;
   transform: scale(1.08);
 }
 
-.tool-chip:hover .tool-chip__logo--invert {
-  filter: invert(1) brightness(1.1);
+/* Marks whose source file is pure black need a lift on the dark page;
+   every other logo keeps its real brand colours. */
+.tool-chip__logo--invert {
+  filter: invert(1) brightness(1.08);
 }
 
-.tool-chip:hover .tool-chip__logo--dark {
-  filter: brightness(1.45) saturate(1.35);
+.tool-chip__logo--dark {
+  filter: grayscale(1) brightness(0) invert(0.85);
 }
 
 /* Home Page Marquee (right-to-left continuous, keeps moving on hover) */
@@ -3108,6 +3107,13 @@ html[data-theme='light'] .capability-card {
 
 html[data-theme='light'] .tool-chip:hover {
   background: rgba(10, 10, 11, 0.045);
+}
+
+/* On the light page the black marks are already legible, so the dark-page
+   lift is dropped and the logos render in their real colours. */
+html[data-theme='light'] .tool-chip__logo--invert,
+html[data-theme='light'] .tool-chip__logo--dark {
+  filter: none;
 }
 
 html[data-theme='light'] .email-copy-btn__badge {
